@@ -50,7 +50,7 @@
         .talent-info { padding: 15px; text-align: center; }
         .talent-info h4 { color: #E63946; margin-bottom: 10px; }
 
-        /* 3. About Us - UPDATED WITH FAINT WATERMARK LOGO BACKGROUND */
+        /* 3. About Us */
         #about { 
             background: #f1f1f1; 
             position: relative; 
@@ -62,16 +62,16 @@
             top: 0; left: 0; width: 100%; height: 100%;
             background: url('static/image/logo.jpg') no-repeat center center;
             background-size: 100%;
-            opacity: 15%; /* Adjust this value if you want it more or less faint (0.01 to 1.0) */
+            opacity: 15%;
             pointer-events: none;
             z-index: 0;
         }
         .about-content { 
             display: block; gap: 50px; align-items: center; max-width: 1000px; margin: 0 auto; 
-            position: relative; z-index: 1; /* Keeps text stacked clean above the background graphic */
+            position: relative; z-index: 1; 
         }
 
-        /* 4. Registration Form - UPDATED BACKGROUND STYLE MATCHED TO LOGIN.HTML */
+        /* 4. Registration Form */
         #register { 
             background: linear-gradient(rgba(11, 19, 43, 0.75), rgba(11, 19, 43, 0.85)), url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1920&q=80'); 
             background-size: cover;
@@ -82,7 +82,6 @@
             position: relative;
         }
 
-        /* Ambient glowing background behind card - Exactly matched to login.html body::before */
         #register::before {
             content: '';
             position: absolute;
@@ -94,12 +93,11 @@
             z-index: 0;
         }
 
-       /* LED Moving Border Asset Track Outer Shell Layer */
         .reg-card-wrapper {
             position: relative;
             max-width: 550px;
             margin: 0 auto;
-            padding: 3px; /* Controls exact density/thickness of the tracking LED line */
+            padding: 3px; 
             border-radius: 25px;
             overflow: hidden;
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 15px rgba(230, 57, 70, 0.08);
@@ -131,8 +129,8 @@
 
         .reg-card { 
             width: 100%; padding: 50px 40px; 
-            border-radius: 22px; /* Marginally scaled to clear inner wrapper frame radius */
-            background: rgba(255, 255, 255, 0.05); /* Fully transparent foundation matching admin interface */
+            border-radius: 22px; 
+            background: rgba(255, 255, 255, 0.05); 
             backdrop-filter: blur(16px) saturate(120%);
             -webkit-backdrop-filter: blur(16px) saturate(120%);
             border: 1px solid rgba(255, 255, 255, 0.1);
@@ -153,7 +151,7 @@
             color: #E63946; font-size: 0.9rem;
         }
         .reg-card label {
-            font-size: 0.75rem; font-weight: bold; color: #ffffff; /* Swapped to white for deep legibility on glass */
+            font-size: 0.75rem; font-weight: bold; color: #ffffff; 
             text-shadow: 0 1px 2px rgba(0,0,0,0.3);
             text-transform: uppercase; letter-spacing: 1px; margin-left: 5px;
         }
@@ -161,18 +159,17 @@
             width: 100%; padding: 14px 15px 14px 40px; margin-top: 5px;
             border: 1.5px solid rgba(255, 255, 255, 0.15); border-radius: 10px; 
             font-size: 1rem; transition: 0.3s; 
-            background: rgba(255, 255, 255, 0.03); /* Kept fully integrated with dark theme background */
-            color: #ffffff; /* Text color changed to white */
+            background: rgba(255, 255, 255, 0.03); 
+            color: #ffffff; 
             font-weight: 500;
         }
-        /* Custom styles for option elements inside transparent select so text is visible while picking items */
         .reg-card select option {
             background: #1d3557;
             color: #ffffff;
         }
         .reg-card input:focus, .reg-card select:focus {
             border-color: #E63946; outline: none; box-shadow: 0 0 12px rgba(230, 57, 70, 0.3);
-            background: rgba(255, 255, 255, 0.07); /* Clean glow focus on dark background background */
+            background: rgba(255, 255, 255, 0.07); 
             color: #ffffff;
         }
         .btn-pay { 
@@ -220,13 +217,50 @@
             letter-spacing: 1px;
         }
 
-        /* Maintenance Alert Style */
-        .maintenance-box {
-            padding: 30px;
-            background: #fdf2f2;
-            border: 2px dashed #E63946;
-            border-radius: 10px;
-        }
+        /* Dynamic Announcement Banner Styling */
+.global-announcement {
+    background: linear-gradient(135deg, #1d3557 0%, #E63946 100%);
+    color: #ffffff;
+    padding: 12px 5%;
+    text-align: center;
+    position: fixed;
+    top: 70px; /* Sits perfectly right below your 70px navigation bar */
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    animation: slideDown 0.4s ease-out;
+}
+
+.announcement-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.announcement-content i {
+    font-size: 1.1rem;
+    animation: megaphoneBounce 2s infinite ease-in-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+@keyframes megaphoneBounce {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-15deg); }
+}
+
+/* Important: Because the banner is fixed below the nav, 
+   we push down our main sections slightly *only* when the banner exists. */
+.global-announcement ~ section {
+    padding-top: 150px !important; /* Adjusts layout spacing smoothly */
+}
     </style>
 </head>
 <body>
@@ -242,6 +276,16 @@
             <li><a href="/rules" class="nav-link">Handbook</a></li>
         </ul>
     </nav>
+
+    <!-- Global Dynamic Announcement Banner -->
+{% if site_announcement and not maintenance_mode %}
+<div class="global-announcement">
+    <div class="announcement-content">
+        <i class="fas fa-bullhorn"></i>
+        <span>{{ site_announcement }}</span>
+    </div>
+</div>
+{% endif %}
 
     <section id="home">
         <h1>UNLEASH YOUR POTENTIAL</h1>
@@ -293,7 +337,7 @@
     <section id="register">
         <div class="reg-card-wrapper">
             <div class="reg-card">
-                {% if maint_status %}
+                {% if maintenance_mode %}
                     <div style="padding: 40px 20px; text-align: center;">
                         <i class="fas fa-tools" style="font-size: 3.5rem; color: #E63946; margin-bottom: 20px;"></i>
                         <h2 style="color: #ffffff; letter-spacing: 1px; text-shadow: 0 1px 3px rgba(0,0,0,0.4);">SYSTEM MAINTENANCE</h2>
@@ -302,7 +346,7 @@
                             Login and Registration are temporarily unavailable.
                         </p>
                     </div>
-                {% elif not reg_status %}
+                {% elif not registration_open %}
                     <div style="padding: 40px 20px; text-align: center;">
                         <i class="fas fa-calendar-times" style="font-size: 3.5rem; color: #ffffff; margin-bottom: 20px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));"></i>
                         <h2 style="color: #ffffff; text-shadow: 0 1px 3px rgba(0,0,0,0.4);">REGISTRATION CLOSED</h2>
@@ -458,24 +502,18 @@
 
         // AUTOMATIC IMAGE SLIDER LOGIC (5-second intervals right-to-left)
         const slider = document.querySelector('.slider-container');
-        
         if (slider) {
             setInterval(() => {
                 const firstCard = slider.querySelector('.talent-card');
                 if (firstCard) {
-                    // Calculate the width of one card shift (card width + gap spacing)
                     const cardShiftWidth = firstCard.offsetWidth + 20; 
-                    
-                    // Check if we are close to the maximum scrollable width limit
                     if (slider.scrollLeft + slider.offsetWidth >= slider.scrollWidth - 10) {
-                        // Loop directly back to the very start smoothly
                         slider.scrollTo({ left: 0, behavior: 'smooth' });
                     } else {
-                        // Advance right-to-left smoothly by shifting one item over
                         slider.scrollBy({ left: cardShiftWidth, behavior: 'smooth' });
                     }
                 }
-            }, 5000); // 5000 milliseconds = 5 seconds
+            }, 5000);
         }
     </script>
 </body>

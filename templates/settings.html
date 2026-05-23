@@ -368,10 +368,8 @@
     </div>
 
     <script>
-        // Global variables to store the context of what entry is pending confirmation
         let currentModalContext = null;
 
-        // Custom Styled UI Toast Engine
         function showToast(message, type = 'info', icon = 'fa-info-circle') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -401,7 +399,10 @@
             .then(data => {
                 if (data.success) {
                     console.log("Server state updated successfully.");
-                    showToast("System configuration saved successfully!", "success");
+                    // Only show plain toggle generic success messages if it's not handled via custom execute buttons
+                    if (!action.startsWith('toggle_')) {
+                        showToast("System configuration saved successfully!", "success");
+                    }
                 } else {
                     showToast("Failed to write update protocol to server.", "error");
                 }
@@ -412,7 +413,6 @@
             });
         }
 
-        // Custom Modal UI Opener Logic Engine
         function openConfirmModal(type, id, btn, name) {
             const overlay = document.getElementById('confirmModalOverlay');
             const title = document.getElementById('modalTitle');
@@ -422,11 +422,8 @@
             const confirmBtn = document.getElementById('modalConfirmBtn');
             
             const isCurrentlyBlocked = btn.classList.contains('btn-blocked');
-            
-            // Save current context configurations for execute processing
             currentModalContext = { type, id, btn, name, isCurrentlyBlocked };
             
-            // Populate Details elements inside custom display box safely
             detailId.innerText = `#${id}`;
             detailName.innerText = name;
             
@@ -448,7 +445,6 @@
                 confirmBtn.innerText = "RESTORE CLEARANCE";
             }
             
-            // Setup click execution pipeline loop
             confirmBtn.onclick = executeToggledAction;
             overlay.classList.add('active');
         }
@@ -465,6 +461,7 @@
             const dynamicRow = document.getElementById(`${type}-row-${id}`);
             const nextStateBlocked = !isCurrentlyBlocked;
             
+            // Optimistic DOM Update
             btn.classList.toggle('btn-blocked');
             if (nextStateBlocked) {
                 btn.innerHTML = type === 'admin' ? `<i class="fa-solid fa-user-plus"></i> RESTORE ACCESS` : `<i class="fa-solid fa-gavel"></i> LIFT BAN`;
@@ -476,11 +473,11 @@
                 showToast(`${name} database clearance completely restored.`, "success", "fa-user-check");
             }
             
-            updateSystem(`toggle_${type}`, { id: id, blocked: nextStateBlocked });
+            // Dispatch request payload down pipeline seamlessly
+            updateSystem(`toggle_${type}`, { id: parseInt(id), blocked: nextStateBlocked });
             closeConfirmModal();
         }
 
-        // ACTIVE DEPLOYMENT: Resolves live site identity text updates directly into the pipeline payload
         function updateAnnouncement() {
             const text = document.getElementById('announcement_text').value;
             updateSystem('site_announcement', text);

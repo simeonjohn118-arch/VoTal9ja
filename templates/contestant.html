@@ -390,9 +390,64 @@
         @media (max-width: 768px) {
             .action-grid { grid-template-columns: 1fr; }
         }
+
+        /* Dynamic Announcement Banner Styling */
+.global-announcement {
+    background: linear-gradient(135deg, #1d3557 0%, #E63946 100%);
+    color: #ffffff;
+    padding: 12px 5%;
+    text-align: center;
+    position: fixed;
+    top: 58px; /* Sits perfectly right below your 70px navigation bar */
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    animation: slideDown 0.4s ease-out;
+}
+
+.announcement-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.announcement-content i {
+    font-size: 1.1rem;
+    animation: megaphoneBounce 2s infinite ease-in-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+@keyframes megaphoneBounce {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-15deg); }
+}
+
+/* Important: Because the banner is fixed below the nav, 
+   we push down our main sections slightly *only* when the banner exists. */
+.global-announcement ~ section {
+    padding-top: 150px !important; /* Adjusts layout spacing smoothly */
+}
     </style>
 </head>
 <body>
+
+    <!-- Global Dynamic Announcement Banner -->
+{% if site_announcement and not maintenance_mode %}
+<div class="global-announcement">
+    <div class="announcement-content">
+        <i class="fas fa-bullhorn"></i>
+        <span>{{ site_announcement }}</span>
+    </div>
+</div>
+{% endif %}
 
     <div id="toast-container"></div>
 
